@@ -35,9 +35,9 @@ RASM = {
 RASM_VON = {c: k for k, s in RASM.items() for c in s}
 
 NAMEN = {
-    "ب": "bā’", "ت": "tā’", "ث": "{th}ā’", "ج": "ǧīm", "ح": "ḥā’", "خ": "ḫā’",
+    "ب": "bā’", "ت": "tā’", "ث": "{th}ā’", "ج": "ǧīm", "ح": "ḥā’", "خ": "{ch}ā’",
     "د": "dāl", "ذ": "{th}āl", "ر": "rā’", "ز": "zāy", "س": "sīn", "ش": "šīn",
-    "ص": "ṣād", "ض": "ḍād", "ط": "ṭā’", "ظ": "ẓā’", "ع": "‘ayn", "غ": "ġayn",
+    "ص": "ṣād", "ض": "ḍād", "ط": "ṭā’", "ظ": "ẓā’", "ع": "‘ayn", "غ": "{r}ayn",
     "ف": "fā’", "ق": "qāf", "ك": "kāf", "ل": "lām", "م": "mīm", "ن": "nūn",
     "ه": "hā’", "و": "wāw", "ي": "yā’",
 }
@@ -79,9 +79,20 @@ def teile(c, zeichen, anhang):
     return p
 
 
+# Eigene Umschrift statt der wissenschaftlichen des Buches: ḫ klingt wie
+# das schweizerische ch, ġ wie das deutsche (Zaepfchen-)r.
+UMSCHRIFT = {"ḫ": "{ch}", "ġ": "{r}"}
+
+
+def umschreiben(text):
+    for alt, neu in UMSCHRIFT.items():
+        text = text.replace(alt, neu)
+    return text
+
+
 items = []
 for c in KONS:
-    u = U.get(c, "?").split(",")[0].strip()
+    u = umschreiben(U.get(c, "?").split(",")[0].strip())
     for kennung, zeichen, anhang, muster, beschriftung in ERWEITERUNG:
         items.append({
             "id": "%s_%s" % (kennung, hex(ord(c))),

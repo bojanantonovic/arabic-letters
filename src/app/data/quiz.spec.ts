@@ -24,6 +24,27 @@ describe('Daten', () => {
     }
   });
 
+  it('givenChaUndRayn_whenUmschrieben_thenMitChUndR', () => {
+    // given
+    const CHA = 'خ';
+    const RAYN = 'غ';
+    const UMSCHRIFT_CH = '{ch}';
+    const UMSCHRIFT_R = '{r}';
+
+    // when
+    const cha = ITEMS.filter((i) => i.letter === CHA);
+    const rayn = ITEMS.filter((i) => i.letter === RAYN);
+
+    // then
+    expect(
+      cha.every((i) => i.name.startsWith(UMSCHRIFT_CH) && i.reading.startsWith(UMSCHRIFT_CH)),
+    ).toBe(true);
+    expect(
+      rayn.every((i) => i.name.startsWith(UMSCHRIFT_R) && i.reading.startsWith(UMSCHRIFT_R)),
+    ).toBe(true);
+    expect(ITEMS.some((i) => /[ḫġ]/.test(i.name + i.reading))).toBe(false);
+  });
+
   it('lässt das Vokalzeichen bei seinem Buchstaben', () => {
     // Ein eigener Abschnitt fürs Zeichen würde es vom Buchstaben lösen;
     // der Browser setzt es dann freischwebend darunter.
